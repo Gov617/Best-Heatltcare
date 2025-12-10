@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Best Healthcare LLC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta 
+    name="description" 
+    content="Best Healthcare LLC – compassionate, patient-centered healthcare services for families and individuals."
+  />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" 
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --accent: #0369a1;
+      --bg: #f5f7fb;
+      --text: #0f172a;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(245, 247, 251, 0.85);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, var(--primary-light), var(--primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.2rem;
+      box-shadow: 0 10px 25px rgba(20, 184, 166, 0.5);
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 1rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--white);
+      box-shadow: 0 12px 26px rgba(15, 118, 110, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 30px rgba(15, 23, 42, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid rgba(45, 212, 191, 0.7);
+    }
+
+    .btn-outline:hover {
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    /* Hero */
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 2.7rem);
+      line-height: 1.1;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.4rem;
+      max-width: 32rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .hero-meta-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--primary-light);
+    }
+
+    .hero-card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, #e0f2fe, #ecfeff 40%, #f5f7fb 70%);
+      box-shadow: var(--shadow-soft);
+      padding: 1.6rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-pill {
+      position: absolute;
+      inset-inline-end: -40px;
+      inset-block-start: 12px;
+      width: 140px;
+      height: 140px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.7);
+      backdrop-filter: blur(4px);
+      opacity: 0.7;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .hero-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-stat-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .hero-badge {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-badge strong {
+      color: var(--primary);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 2.5rem 1.25rem;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 1.7rem;
+      text-align: left;
+    }
+
+    .section-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 34rem;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+
+    .about-text p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .about-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .about-list li::before {
+      content: "●";
+      color: var(--primary);
+      font-size: 0.7rem;
+      margin-right: 0.4rem;
+    }
+
+    .about-card {
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      padding: 1.4rem 1.3rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .about-card strong {
+      color: var(--primary);
+    }
+
+    /* Services */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.3rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1rem;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+      font-size: 0.88rem;
+    }
+
+    .service-icon {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+    }
+
+    .service-title {
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .service-desc {
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-meta {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Providers */
+
+    .providers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.3rem;
+    }
+
+    .provider-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1rem;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .provider-name {
+      font-weight: 600;
+    }
+
+    .provider-role {
+      font-size: 0.8rem;
+      color: var(--primary);
+    }
+
+    .provider-bio {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+
+    .contact-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.3rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .contact-card label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-card input,
+    .contact-card textarea,
+    .contact-card select {
+      width: 100%;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 0.55rem 0.7rem;
+      font-size: 0.85rem;
+      font-family: inherit;
+      margin-bottom: 0.6rem;
+      outline: none;
+      background: #f9fafb;
+    }
+
+    .contact-card input:focus,
+    .contact-card textarea:focus,
+    .contact-card select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.4);
+      background: #ffffff;
+    }
+
+    .contact-card textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .contact-meta {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .contact-meta strong {
+      color: var(--text);
+    }
+
+    .contact-info {
+      font-size: 0.88rem;
+      color: var(--text);
+      display: grid;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .map-placeholder {
+      border-radius: var(--radius-lg);
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      padding: 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.5);
+      margin-top: auto;
+      background: #e5e7eb;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.1rem 1.25rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-thickness: 1px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 880px) {
+      .hero,
+      .about-grid,
+      .services-grid,
+      .providers-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .services-grid,
+      .providers-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-bottom: 2.4rem;
+      }
+
+      .services-grid,
+      .providers-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        padding: 1.3rem 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header>
+      <nav class="nav">
+        <div class="logo-wrap">
+          <div class="logo-icon">BH</div>
+          <div>
+            <div class="logo-text-main">Best Healthcare LLC</div>
+            <div class="logo-text-sub">Centered on you, every visit.</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#providers">Providers</a>
+          <a href="#contact">Contact</a>
+          <a href="#contact" class="btn btn-outline">Patient Portal</a>
+          <a href="#contact" class="btn btn-primary">Request an Appointment</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="hero">
+        <div>
+          <div class="hero-kicker">Welcome to Best Healthcare LLC</div>
+          <h1 class="hero-title">
+            Personal, modern care<br />
+            for you and your <span>whole family</span>.
+          </h1>
+          <p class="hero-sub">
+            Best Healthcare LLC provides compassionate, evidence-based primary and preventive care. 
+            We focus on listening first, so you leave every visit feeling heard, supported, and confident.
+          </p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary">Book an Appointment</a>
+            <a href="#services" class="btn btn-outline">View Services</a>
+          </div>
+          <div class="hero-meta">
+            <span>
+              <span class="hero-meta-dot"></span>
+              Accepting new patients
+            </span>
+            <span>
+              <span class="hero-meta-dot"></span>
+              Most major insurance plans
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-pill"></div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div>
+                <div class="hero-stat-label">Same-week appointments</div>
+                <div class="hero-stat-value">Mon – Fri</div>
+              </div>
+              <div class="hero-stat-label">8:00 am – 5:00 pm</div>
+            </div>
+            <div class="hero-stat">
+              <div>
+                <div class="hero-stat-label">After-hours nurse line</div>
+                <div class="hero-stat-value">24 / 7</div>
+              </div>
+              <div class="hero-stat-label">Call for urgent questions</div>
+            </div>
+            <div class="hero-stat">
+              <div>
+                <div class="hero-stat-label">Average wait time</div>
+                <div class="hero-stat-value">&lt; 15 min</div>
+              </div>
+              <div class="hero-stat-label">From check-in to visit</div>
+            </div>
+          </div>
+          <div class="hero-badge">
+            New patients: call <strong>(XXX) XXX-XXXX</strong> or use the form below to request an appointment.
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-kicker">About Us</div>
+            <h2 class="section-title">Care that feels human, backed by science.</h2>
+            <p class="section-sub">
+              Best Healthcare LLC is a locally owned practice committed to building long-term relationships with the 
+              individuals and families we serve.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                We believe great healthcare starts with trust. Our providers take time to understand your story, 
+                your lifestyle, and your goals, so we can design a care plan that fits real life.
+              </p>
+              <p>
+                Whether you are managing a chronic condition, staying on top of preventive screenings, or simply 
+                looking for a primary care home, our team is here to help you stay healthy at every stage.
+              </p>
+              <ul class="about-list">
+                <li>Primary and preventive care for adults and adolescents</li>
+                <li>Chronic disease management and care coordination</li>
+                <li>Same-week appointments and telehealth options</li>
+                <li>Warm, inclusive environment for all patients</li>
+              </ul>
+            </div>
+            <aside class="about-card">
+              <strong>Our mission:</strong> to provide accessible, high-quality care that keeps our community healthier, 
+              one visit at a time. We combine evidence-based medicine with clear communication and genuine compassion, 
+              so you always know what is happening and why it matters for your health.
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="services">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-kicker">Services</div>
+            <h2 class="section-title">How we can support your health.</h2>
+            <p class="section-sub">
+              Below is a sample of common services. We will tailor each visit to your needs. 
+              Call our office if you have questions about a specific concern.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <div class="service-card">
+              <div class="service-icon">🏥</div>
+              <div class="service-title">Primary Care Visits</div>
+              <div class="service-desc">
+                Annual physicals, wellness visits, and follow-ups to keep you on track with your health goals.
+              </div>
+              <div class="service-meta">Routine checkups · Preventive screenings</div>
+            </div>
+
+            <div class="service-card">
+              <div class="service-icon">🩺</div>
+              <div class="service-title">Chronic Condition Management</div>
+              <div class="service-desc">
+                Personalized plans for diabetes, hypertension, heart disease, and more, with regular monitoring.
+              </div>
+              <div class="service-meta">Medication review · Lifestyle support</div>
+            </div>
+
+            <div class="service-card">
+              <div class="service-icon">💻</div>
+              <div class="service-title">Telehealth Appointments</div>
+              <div class="service-desc">
+                Secure virtual visits for follow-ups and non-emergency concerns from the comfort of home.
+              </div>
+              <div class="service-meta">Video visits · E-prescriptions</div>
+            </div>
+
+            <div class="service-card">
+              <div class="service-icon">👨‍👩‍👧</div>
+              <div class="service-title">Family & Preventive Care</div>
+              <div class="service-desc">
+                Vaccinations, screenings, and counseling to help your whole household stay healthy.
+              </div>
+              <div class="service-meta">Ages 12 and up (customize as needed)</div>
+            </div>
+
+            <div class="service-card">
+              <div class="service-icon">🧪</div>
+              <div class="service-title">On-Site Labs</div>
+              <div class="service-desc">
+                Basic bloodwork and common tests performed on-site or at partner labs for faster results.
+              </div>
+              <div class="service-meta">Lab orders · Results review</div>
+            </div>
+
+            <div class="service-card">
+              <div class="service-icon">🤝</div>
+              <div class="service-title">Care Coordination</div>
+              <div class="service-desc">
+                Referrals and communication with specialists to keep all members of your care team aligned.
+              </div>
+              <div class="service-meta">Specialist referrals · Follow-up planning</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Providers -->
+      <section id="providers">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-kicker">Our Team</div>
+            <h2 class="section-title">Experienced providers who listen first.</h2>
+            <p class="section-sub">
+              Replace these sample profiles with your real team members, credentials, and photos.
+            </p>
+          </div>
+
+          <div class="providers-grid">
+            <article class="provider-card">
+              <div class="provider-name">First Last, MD</div>
+              <div class="provider-role">Internal Medicine</div>
+              <p class="provider-bio">
+                Dr. Last focuses on preventive care and chronic disease management, with an emphasis on 
+                clear, practical communication.
+              </p>
+            </article>
+
+            <article class="provider-card">
+              <div class="provider-name">First Last, FNP-C</div>
+              <div class="provider-role">Family Nurse Practitioner</div>
+              <p class="provider-bio">
+                Provides primary care for adults and adolescents, making sure every patient feels comfortable 
+                asking questions.
+              </p>
+            </article>
+
+            <article class="provider-card">
+              <div class="provider-name">First Last, PA-C</div>
+              <div class="provider-role">Physician Assistant</div>
+              <p class="provider-bio">
+                Experienced in acute care visits, minor illnesses, and follow-up care with a friendly, 
+                patient-centered approach.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-kicker">Contact</div>
+            <h2 class="section-title">Request an appointment or ask a question.</h2>
+            <p class="section-sub">
+              Use the form below to send a non-urgent message. For medical emergencies, call 911 or go to 
+              the nearest emergency room.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-card">
+              <p class="contact-meta">
+                <strong>Note:</strong> This form is a sample only. Connect it to your email or patient portal system 
+                before using it with real patient information.
+              </p>
+
+              <form>
+                <label for="name">Full name</label>
+                <input id="name" type="text" placeholder="Jane Doe" required />
+
+                <label for="phone">Phone number</label>
+                <input id="phone" type="tel" placeholder="(XXX) XXX-XXXX" required />
+
+                <label for="email">Email address</label>
+                <input id="email" type="email" placeholder="you@example.com" required />
+
+                <label for="reason">Reason for visit</label>
+                <select id="reason">
+                  <option>New patient visit</option>
+                  <option>Follow-up visit</option>
+                  <option>Medication refill</option>
+                  <option>Question for provider</option>
+                  <option>Other</option>
+                </select>
+
+                <label for="message">How can we help?</label>
+                <textarea id="message" placeholder="Share a brief description of your needs. Please do not include sensitive details until you are using a secure portal."></textarea>
+
+                <button type="submit" class="btn btn-primary" style="margin-top: 0.4rem;">
+                  Submit Request
+                </button>
+              </form>
+            </div>
+
+            <div>
+              <div class="contact-info">
+                <span>📍 <strong>Best Healthcare LLC</strong></span>
+                <span>Street Address Line 1</span>
+                <span>City, State ZIP</span>
+                <span>📞 (XXX) XXX-XXXX</span>
+                <span>📧 info@besthealthcarellc.com</span>
+                <span>Hours: Mon – Fri, 8:00 am – 5:00 pm</span>
+              </div>
+
+              <div class="map-placeholder">
+                Map placeholder – embed a Google Maps iframe with your real address here.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> Best Healthcare LLC. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="#hero">Back to top</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Notice of Privacy Practices (HIPAA)</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Simple smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href").substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          window.scrollTo({
+            top: targetElement.offsetTop - 70,
+            behavior: "smooth",
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
